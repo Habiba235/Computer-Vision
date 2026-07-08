@@ -1,221 +1,69 @@
-# Fashion MNIST Image Classification using Artificial Neural Network (ANN)
+# Fashion MNIST Image Classification using ANN
 
-A deep learning project that builds a simple Artificial Neural Network (ANN) to classify clothing images from the Fashion MNIST dataset using TensorFlow/Keras. The project demonstrates the complete machine learning workflow, including data preprocessing, model training, evaluation, and prediction visualization.
-
----
-
-## Features
-
-* Load the Fashion MNIST dataset
-* Perform data preprocessing and normalization
-* Build an ANN using TensorFlow/Keras
-* Train and validate the model
-* Evaluate model performance using test accuracy
-* Generate a confusion matrix
-* Display a classification report
-* Visualize sample predictions
+This project implements a simple Artificial Neural Network (ANN) to classify images from the Fashion MNIST dataset. The notebook trains the model, evaluates its performance, and visualizes the predictions.
 
 ---
 
-## Dataset
+## Outputs
 
-The project uses the **Fashion MNIST** dataset, which contains grayscale images of clothing items.
+### Dataset Visualization
 
-* **Training Images:** 60,000
-* **Testing Images:** 10,000
-* **Image Size:** 28 × 28 pixels
-* **Classes:** 10
-
-| Label | Class       |
-| ----- | ----------- |
-| 0     | T-shirt/Top |
-| 1     | Trouser     |
-| 2     | Pullover    |
-| 3     | Dress       |
-| 4     | Coat        |
-| 5     | Sandal      |
-| 6     | Shirt       |
-| 7     | Sneaker     |
-| 8     | Bag         |
-| 9     | Ankle Boot  |
+The notebook displays sample images from the Fashion MNIST dataset along with their corresponding class labels before training.
 
 ---
 
-## Project Structure
+### Training Progress
 
-```text
-Fashion-MNIST-ANN/
-│
-├── Fashion_MNIST_ANN.ipynb
-├── README.md
-└── requirements.txt
-```
+During training, the model shows the training and validation accuracy for each epoch. An accuracy curve is plotted to monitor the learning process and detect possible overfitting.
 
 ---
 
-## Technologies Used
+### Model Performance
 
-* Python
-* TensorFlow / Keras
-* NumPy
-* Matplotlib
-* Scikit-learn
+After training, the model is evaluated on the test dataset.
 
----
+The evaluation outputs include:
 
-## Model Architecture
-
-The Artificial Neural Network consists of:
-
-```text
-Input Layer (28×28 Images)
-        │
-     Flatten
-        │
- Dense (128, ReLU)
-        │
- Dense (64, ReLU)
-        │
-Dense (10, Softmax)
-```
-
----
-
-## Data Preprocessing
-
-The following preprocessing steps are applied before training:
-
-* Normalize pixel values to the range **[0, 1]**
-* Convert class labels using One-Hot Encoding
-* Display sample images for visualization
-
----
-
-## Training Configuration
-
-| Parameter        | Value                    |
-| ---------------- | ------------------------ |
-| Optimizer        | Adam                     |
-| Loss Function    | Categorical Crossentropy |
-| Metric           | Accuracy                 |
-| Epochs           | 10                       |
-| Batch Size       | 64                       |
-| Validation Split | 20%                      |
-
----
-
-## Evaluation Metrics
-
-The model is evaluated using:
-
-* Test Accuracy
 * Test Loss
-* Confusion Matrix
-* Classification Report
+* Test Accuracy (typically around **88%–90%**)
 
 ---
 
-## Results
+### Confusion Matrix
 
-The model achieves approximately **88%–90% test accuracy** on the Fashion MNIST test dataset.
+A confusion matrix is generated to visualize how well the model classifies each clothing category.
 
-### Strengths
+It highlights:
 
-* High accuracy on classes with distinct visual features such as:
-
-  * Trouser
-  * Sneaker
-  * Sandal
-  * Bag
-  * Ankle Boot
-
-### Challenges
-
-Some confusion occurs between visually similar clothing categories, including:
-
-* Shirt
-* T-shirt/Top
-* Pullover
-* Coat
+* Correct classifications along the diagonal.
+* Misclassifications between visually similar classes such as **Shirt**, **T-shirt/Top**, **Pullover**, and **Coat**.
 
 ---
 
-## Sample Outputs
+### Classification Report
 
-The notebook includes:
+The notebook prints a classification report containing:
 
-* Training and validation accuracy curves
-* Confusion matrix
-* Classification report
-* Sample predictions with true and predicted labels
+* Precision
+* Recall
+* F1-Score
+* Support
 
----
-
-## Installation
-
-Clone the repository:
-
-```bash
-git clone https://github.com/your-username/Fashion-MNIST-ANN.git
-```
-
-Move to the project directory:
-
-```bash
-cd Fashion-MNIST-ANN
-```
-
-Install the required packages:
-
-```bash
-pip install -r requirements.txt
-```
+for each of the ten Fashion MNIST classes.
 
 ---
 
-## Running the Project
+### Prediction Visualization
 
-Open the Jupyter Notebook and run all cells:
+Several test images are displayed with:
 
-```bash
-jupyter notebook Fashion_MNIST_ANN.ipynb
-```
+* **Predicted Label**
+* **True Label**
 
-or
-
-```bash
-jupyter lab
-```
+Correct predictions are highlighted in **green**, while incorrect predictions are highlighted in **red**, making it easy to inspect the model's performance visually.
 
 ---
 
-## Requirements
+## Summary
 
-```text
-tensorflow
-numpy
-matplotlib
-scikit-learn
-```
-
-You can install them using:
-
-```bash
-pip install tensorflow numpy matplotlib scikit-learn
-```
-
----
-
-## Future Improvements
-
-* Replace the ANN with a Convolutional Neural Network (CNN)
-* Apply data augmentation
-* Perform hyperparameter tuning
-* Add model saving and loading functionality
-* Deploy the trained model as a web application
-
----
-
-## License
-
-This project is intended for educational purposes.
+The Artificial Neural Network successfully learns to classify Fashion MNIST images with good accuracy. While it performs very well on visually distinct classes such as **Trouser**, **Sneaker**, **Bag**, and **Ankle Boot**, it occasionally confuses similar clothing items like **Shirt**, **Pullover**, and **Coat**. Overall, the project demonstrates the effectiveness of a basic ANN for image classification and provides a solid baseline for future improvements using Convolutional Neural Networks (CNNs).
